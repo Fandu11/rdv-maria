@@ -9,7 +9,7 @@
   <meta property="og:title" content="Pour Maria">
   <meta property="og:description" content="Une petite question pour toi.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23b3243f' d='M16 28C4 19 3 13 3 10a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 3-1 9-13 18z'/></svg>">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <!-- data-ciel : nuit, aube, matin8 ou matin10. data-etape : enveloppe, lettre, heure ou billet. -->
 <body data-ciel="nuit" data-etape="enveloppe">
@@ -66,8 +66,11 @@
     </section>
 
     <section class="vue lettre" data-vue="lettre" hidden>
-      <svg class="fleur-sechee" id="fleur-sechee" viewBox="0 0 120 190" aria-hidden="true"></svg>
       <h1 tabindex="-1">Maria,</h1>
+      <div class="souvenir">
+        <img src="nous-deux.jpg" width="720" height="900" alt="Nous deux, assis dans l’herbe, ta tête contre mon épaule">
+        <svg class="fleur-sechee" id="fleur-sechee" viewBox="0 0 120 190" aria-hidden="true"></svg>
+      </div>
       <p>J’aimerais beaucoup passer un moment avec toi…</p>
       <p class="question">Est-ce que je peux venir te voir demain&nbsp;?</p>
       <div class="choix">
@@ -101,7 +104,7 @@
   </main>
 
   <noscript><p class="sans-js">Maria, est-ce que je peux venir te voir demain, à 8 h ou à 10 h ?</p></noscript>
-  <script src="decor.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="decor.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

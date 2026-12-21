@@ -263,4 +263,21 @@ body { --jour: 16%; }
 }
 
 /* Très petit écran : place réservée pour deux lignes, la lettre ne bouge pas quand le message change. */
-@media (max-width: 380px) { .lettre .taquin { min-height: 3.2em; } }
+@media (max-width: 380px) { .lettre .taquin { min-height: 3.2em; } .bouton { padding: 10px 14px; } }
+
+/* ---------- La photo dans la lettre ---------- */
+.souvenir { position: relative; float: right; width: 270px; margin: -78px -8px 12px 28px; }
+.souvenir img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+  border: 9px solid #fff; border-radius: 2px; transform: rotate(2.5deg); box-shadow: 0 8px 20px #26245a44;
+}
+.souvenir .fleur-sechee { top: auto; right: auto; bottom: -26px; left: -46px; width: 84px; transform: rotate(-16deg); }
+.lettre:has(.souvenir) { width: min(100%, 760px); }
+
+@media (max-width: 700px) {
+  .lettre { margin-top: 0; }
+  [data-etape="lettre"] .scene { padding-bottom: 40px; }
+  .souvenir { float: none; width: min(230px, 74%); margin: 4px 0 20px; }
+  .souvenir img { aspect-ratio: 1; object-position: 50% 45%; transform: rotate(-2deg); }
+  .souvenir .fleur-sechee { left: auto; right: -56px; bottom: -14px; width: 84px; transform: rotate(10deg); }
+}
