@@ -1,0 +1,110 @@
+@font-face { font-family: Rosarivo; src: url(polices/rosarivo.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Rosarivo; font-style: italic; src: url(polices/rosarivo-italique.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Pinyon; src: url(polices/pinyon.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --encre: #26245a;
+  --papier: #f5f1fb;
+  --framboise: #b3243f;
+  --abricot: #ffc48a;
+  --lever: 3.2s;              /* durée du lever de soleil */
+  font-family: Rosarivo, Georgia, serif;
+  color: var(--encre);
+  background: #0d1338;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+button, a { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--abricot); outline-offset: 5px; }
+
+/* ---------- Décor ---------- */
+.decor { position: fixed; inset: 0; overflow: hidden; }
+.decor > * { position: absolute; }
+
+.ciel { inset: 0; opacity: 0; transition: opacity var(--lever) ease-in-out; }
+.ciel-nuit { background: linear-gradient(#0b1030 0%, #1a2057 42%, #433a80 68%, #6d5096 100%); }
+.ciel-aube { background: linear-gradient(#2c3677 0%, #6d5b9e 26%, #cf8099 48%, #ffb98a 68%, #ffd9a0 100%); }
+.ciel-matin8 { background: linear-gradient(#6f9fd6 0%, #b3c3e4 28%, #f7cfcb 52%, #ffe0b0 72%); }
+.ciel-matin10 { background: linear-gradient(#4b9be0 0%, #8fc6ee 34%, #cfe7f3 58%, #fff0cf 76%); }
+[data-ciel="nuit"] .ciel-nuit, [data-ciel="aube"] .ciel-aube,
+[data-ciel="matin8"] .ciel-matin8, [data-ciel="matin10"] .ciel-matin10 { opacity: 1; }
+
+.etoiles { inset: 0; width: 100%; height: 70%; fill: #fff; transition: opacity var(--lever); }
+.etoiles .vive { animation: scintille 4s ease-in-out infinite; }
+[data-ciel="aube"] .etoiles { opacity: .25; }
+[data-ciel^="matin"] .etoiles { opacity: 0; }
+@keyframes scintille { 50% { opacity: .2; } }
+
+.lune {
+  top: 7vh; right: 12vw; width: clamp(44px, 7vmin, 72px); fill: #fdf3d6;
+  filter: drop-shadow(0 0 18px #fdf3d688); transition: transform var(--lever) ease-in, opacity var(--lever);
+}
+body:not([data-ciel="nuit"]) .lune { transform: translate(8vw, 22vh); opacity: 0; }
+
+.collines { bottom: 0; width: 100%; height: 50vh; height: 50lvh; }
+.collines path { transition: fill var(--lever) ease-in-out; }
+.colline-loin { fill: #2f2f6e; } .colline-milieu { fill: #1f2558; } .colline-pres { fill: #151b46; }
+.chemin { fill: #2b3168; }
+.maison-mur { fill: #343a78; } .maison-toit { fill: #12173d; } .maison-arbre { fill: #161c49; }
+.maison-porte { fill: #12173d; } .maison-fenetre { fill: #ffd27a; }
+[data-ciel="aube"] .colline-loin { fill: #96709c; }
+[data-ciel="aube"] .colline-milieu { fill: #675a8c; }
+[data-ciel="aube"] .colline-pres { fill: #3d4a72; }
+[data-ciel="aube"] .chemin { fill: #b98797; }
+[data-ciel="aube"] .maison-mur { fill: #f3b9a2; }
+[data-ciel="aube"] .maison-toit { fill: #6b3a5c; }
+[data-ciel="aube"] .maison-arbre { fill: #43446f; }
+[data-ciel^="matin"] .colline-loin { fill: #a3bfcf; }
+[data-ciel^="matin"] .colline-milieu { fill: #94bd86; }
+[data-ciel^="matin"] .colline-pres { fill: #6ba45f; }
+[data-ciel^="matin"] .chemin { fill: #f0dcb4; }
+[data-ciel^="matin"] .maison-mur { fill: #fffaf0; }
+[data-ciel^="matin"] .maison-toit { fill: #c65a48; }
+[data-ciel^="matin"] .maison-arbre { fill: #4f8a50; }
+[data-ciel^="matin"] .maison-porte { fill: #4a6fa8; }
+[data-ciel^="matin"] .maison-fenetre { fill: #8fb9dc; }
+
+/* ---------- Scène ---------- */
+.scene {
+  position: relative; display: grid; place-items: center; align-content: center;
+  min-height: 100vh; min-height: 100svh; padding: 24px 16px 16vh;
+}
+
+/* ---------- Enveloppe ---------- */
+.enveloppe {
+  position: relative; display: block; width: min(86vw, 450px, 105vh); aspect-ratio: 3 / 2; padding: 0;
+  border: 0; background: none; perspective: 1200px; container-type: inline-size;
+  filter: drop-shadow(0 26px 30px #070a2499); animation: flotte 6s ease-in-out infinite;
+}
+.enveloppe > * { position: absolute; }
+@keyframes flotte { 50% { transform: translateY(-9px) rotate(.5deg); } }
+
+.env-dos { inset: 0; border-radius: 6px; background: #8e1c3a radial-gradient(circle at 50% 50%, #f6c1c4 0 1.5px, transparent 2px) 0 0 / 14px 14px; }
+.env-papier { inset: 5% 5% 6%; border-radius: 3px; background: var(--papier); transition: transform .8s cubic-bezier(.3, 0, .2, 1); }
+.env-devant, .env-rabat { left: 0; width: 100%; }
+.env-devant { inset: 0; height: 100%; }
+.env-cote { fill: #e4a3aa; }
+.env-bas { fill: #f0b9bb; filter: drop-shadow(0 -2px 3px #7a2a4633); }
+.env-rabat {
+  top: 0; overflow: visible; fill: #f6c8c7; transform-origin: top; filter: drop-shadow(0 3px 4px #7a2a4655);
+  transition: transform .7s ease-in-out, fill .3s .3s;
+}
+.cachet {
+  top: 52%; left: 50%; width: 21%; translate: -50% -50%; filter: drop-shadow(0 3px 4px #5a0f2a88);
+  transition: transform .35s ease, opacity .3s .1s;
+}
+.cire { fill: var(--framboise); } .cire-creux { fill: #9a1a35; } .cire-coeur { fill: #cf4259; }
+.env-nom { left: 0; right: 0; bottom: 5%; font: 10.5cqw/1.2 Pinyon, cursive; color: #7c1733; }
+@media (hover: hover) { .enveloppe:hover .cachet { transform: scale(1.08) rotate(-6deg); } }
+
+.indice { margin: 34px 0 0; color: #e9e2fb; font-style: italic; font-size: 18px; transition: opacity .4s; }
+
+/* L'enveloppe s'ouvre : le cachet saute, le rabat se lève, le papier sort. */
+.ouverte { animation: none; transform: translateY(6vh); }
+.ouverte .cachet { transform: scale(1.5) rotate(20deg); opacity: 0; }
+.ouverte .env-rabat { transform: rotateX(180deg); fill: #c9808f; transition-delay: .3s, .6s; z-index: 0; }
+.ouverte .env-papier { transform: translateY(-46%); transition-delay: .9s; z-index: 1; }
+.ouverte .env-devant, .ouverte .env-nom { z-index: 2; }
+.ouverte + .indice { opacity: 0; }

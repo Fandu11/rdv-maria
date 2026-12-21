@@ -2,351 +2,65 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff6f5">
-  <title>Une petite question pour Maria</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
-      color: #553b48;
-      background: #fff6f5;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: safe center;
-      overflow-x: hidden;
-      overflow-y: auto;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse at 12% 18%, #ffe1e5 0, transparent 34%),
-        radial-gradient(ellipse at 88% 82%, #ffe8d9 0, transparent 32%),
-        #fff8f6;
-    }
-
-    .petal {
-      position: fixed;
-      z-index: 0;
-      color: #f0a8b5;
-      opacity: 0.45;
-      pointer-events: none;
-      animation: float 6s ease-in-out infinite;
-    }
-
-    .petal-one {
-      top: 13%;
-      left: 13%;
-      font-size: 34px;
-    }
-
-    .petal-two {
-      right: 14%;
-      bottom: 16%;
-      font-size: 28px;
-      animation-delay: -2s;
-    }
-
-    .petal-three {
-      top: 19%;
-      right: 20%;
-      font-size: 19px;
-      animation-delay: -4s;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 490px);
-      padding: 48px 38px 34px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 24px 70px rgba(153, 89, 106, 0.15);
-      text-align: center;
-      backdrop-filter: blur(12px);
-    }
-
-    .heart {
-      display: grid;
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 23px;
-      place-items: center;
-      border-radius: 50%;
-      background: #fff0f1;
-      font-size: 36px;
-      animation: heartbeat 1.8s ease-in-out infinite;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: #c17a8b;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: #684655;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(32px, 8vw, 43px);
-      font-weight: 500;
-      line-height: 1.15;
-    }
-
-    .message {
-      margin: 16px auto 0;
-      color: #8c737d;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    .question {
-      margin: 26px 0 0;
-      color: #684655;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 21px;
-      line-height: 1.45;
-    }
-
-    .actions {
-      position: relative;
-      height: 100px;
-      margin-top: 21px;
-    }
-
-    button {
-      min-width: 112px;
-      min-height: 48px;
-      padding: 0 21px;
-      border: 0;
-      border-radius: 999px;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-    }
-
-    button:focus-visible {
-      outline: 3px solid #bc7889;
-      outline-offset: 4px;
-    }
-
-    .yes-button {
-      position: absolute;
-      top: 8px;
-      left: calc(50% - 160px);
-      width: 152px;
-      min-width: 0;
-      color: white;
-      background: linear-gradient(135deg, #d77f91, #c5647d);
-      box-shadow: 0 8px 18px rgba(197, 100, 125, 0.25);
-    }
-
-    .yes-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 11px 22px rgba(197, 100, 125, 0.32);
-    }
-
-    .no-button {
-      position: absolute;
-      top: 8px;
-      left: calc(50% + 8px);
-      width: 120px;
-      min-width: 0;
-      z-index: 5;
-      color: #806b74;
-      background: #f5eff0;
-    }
-
-    .no-button:hover {
-      background: #eee5e8;
-    }
-
-    .time-options {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .time-button {
-      color: white;
-      background: linear-gradient(135deg, #d77f91, #c5647d);
-      box-shadow: 0 8px 18px rgba(197, 100, 125, 0.2);
-    }
-
-    .time-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 11px 22px rgba(197, 100, 125, 0.3);
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    .signature {
-      margin: 28px 0 0;
-      color: #b49ca5;
-      font-size: 12px;
-    }
-
-    .celebration {
-      margin-top: 25px;
-      color: #a75e73;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      10%, 30% { transform: scale(1.07); }
-      20%, 40% { transform: scale(1); }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(-8deg); }
-      50% { transform: translateY(-12px) rotate(8deg); }
-    }
-
-    @media (max-width: 420px) {
-      .card {
-        padding: 38px 23px 29px;
-      }
-
-      .yes-button {
-        left: calc(50% - 112px);
-        width: 104px;
-        padding: 0 8px;
-        line-height: 1.2;
-      }
-
-      .no-button {
-        left: calc(50% + 8px);
-        width: 104px;
-        min-width: 0;
-        padding: 0 8px;
-      }
-
-      .petal-one {
-        left: 5%;
-      }
-
-      .petal-two {
-        right: 5%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1338">
+  <title>Pour Maria</title>
+  <meta name="description" content="Une petite question pour toi.">
+  <meta property="og:title" content="Pour Maria">
+  <meta property="og:description" content="Une petite question pour toi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23b3243f' d='M16 28C4 19 3 13 3 10a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 3-1 9-13 18z'/></svg>">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <span class="petal petal-one" aria-hidden="true">♥</span>
-  <span class="petal petal-two" aria-hidden="true">♡</span>
-  <span class="petal petal-three" aria-hidden="true">✦</span>
+<!-- data-ciel : nuit, aube, matin8 ou matin10. data-etape : enveloppe, lettre, heure, billet ou non. -->
+<body data-ciel="nuit" data-etape="enveloppe">
 
-  <main class="card">
-    <div class="heart" aria-hidden="true">💌</div>
-    <p class="eyebrow">Une petite question pour toi</p>
-    <h1>Maria,</h1>
-    <p class="message">J'aimerais beaucoup passer un moment avec toi…</p>
-    <p class="question" id="question">Est-ce que je peux venir te voir demain&nbsp;?</p>
+  <div class="decor" aria-hidden="true">
+    <div class="ciel ciel-nuit"></div>
+    <div class="ciel ciel-aube"></div>
+    <div class="ciel ciel-matin8"></div>
+    <div class="ciel ciel-matin10"></div>
+    <svg class="etoiles" id="etoiles"></svg>
+    <svg class="lune" viewBox="0 0 100 100"><path d="M62 6A46 46 0 1 0 94 68 38 38 0 0 1 62 6z"/></svg>
 
-    <div class="actions" id="actions">
-      <button class="yes-button" id="yes-button" type="button">Oui, avec plaisir</button>
-      <button class="no-button" id="no-button" type="button">Non 🙈</button>
-    </div>
+    <svg class="collines" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice">
+      <path class="colline-loin" d="M0 262C130 205 270 190 400 226 520 258 610 236 720 208 850 176 960 196 1080 232 1210 270 1330 236 1440 196V500H0z"/>
+      <path class="colline-milieu" d="M0 318C160 352 300 352 450 312 600 272 720 262 880 282 1040 302 1220 352 1440 302V500H0z"/>
+      <g class="maison">
+        <path class="maison-arbre" d="M806 281c-13 0-19-14-13-25-4-12 4-25 13-27 10 2 17 15 13 27 6 11 0 25-13 25z"/>
+        <path class="maison-mur" d="M829 246h50v41h-50z"/>
+        <path class="maison-toit" d="M822 249l14-24h36l14 24z"/>
+        <path class="maison-toit" d="M861 215h8v14h-8z"/>
+        <path class="maison-fenetre" d="M838 257h11v12h-11z"/>
+        <path class="maison-porte" d="M859 262h11v25h-11z"/>
+      </g>
+      <path class="chemin" d="M860 284c4 22-40 30-78 44-44 17-30 36 6 56 44 25 30 64-50 116h118c40-60 30-104-24-132-38-20-50-28-18-42 32-13 62-22 54-42z"/>
+      <path class="colline-pres" d="M0 392C200 344 390 372 560 420 640 442 700 452 770 452 960 450 1150 372 1440 402V500H0z"/>
+    </svg>
+    <svg class="jardin" id="jardin"></svg>
+  </div>
 
-    <div class="time-options" id="time-options" hidden>
-      <button class="time-button" type="button" data-time="8 h">À 8 h</button>
-      <button class="time-button" type="button" data-time="10 h">À 10 h</button>
-    </div>
-
-    <p class="celebration" id="celebration" role="status" hidden></p>
-    <p class="signature">Promis, je viens avec le sourire <span aria-hidden="true">♡</span></p>
+  <main class="scene">
+    <button class="enveloppe" id="enveloppe" type="button" aria-label="Ouvrir la lettre pour Maria">
+      <span class="env-dos"></span>
+      <span class="env-papier"></span>
+      <svg class="env-devant" viewBox="0 0 450 300" aria-hidden="true">
+        <path class="env-cote" d="M0 0L212 150 0 300zM450 0L238 150 450 300z"/>
+        <path class="env-bas" d="M0 300L200 152q25-18 50 0L450 300z"/>
+      </svg>
+      <svg class="env-rabat" viewBox="0 0 450 180" aria-hidden="true">
+        <path d="M0 0H450L250 164q-25 20-50 0z"/>
+      </svg>
+      <svg class="cachet" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="cire" d="M50 3c10-2 17 5 25 9 9 4 17 9 19 19 2 9 1 16 2 24 0 10-7 16-12 23-6 8-12 16-23 17-9 1-16-1-24-2-11-1-18-8-23-16C8 69 2 62 3 51c0-9 3-15 6-23 4-10 10-17 20-20 8-2 13-4 21-5z"/>
+        <circle class="cire-creux" cx="50" cy="50" r="33"/>
+        <path class="cire-coeur" d="M50 71C31 57 29 48 29 43a10.5 10.5 0 0 1 21-3 10.5 10.5 0 0 1 21 3c0 5-2 14-21 28z"/>
+      </svg>
+      <span class="env-nom" aria-hidden="true">Pour Maria</span>
+    </button>
+    <p class="indice" id="indice">Touche le cachet pour ouvrir</p>
   </main>
 
-  <script>
-    const actions = document.querySelector("#actions");
-    const noButton = document.querySelector("#no-button");
-    const yesButton = document.querySelector("#yes-button");
-    const timeOptions = document.querySelector("#time-options");
-    const question = document.querySelector("#question");
-    const celebration = document.querySelector("#celebration");
-
-    function moveNoButton(event) {
-      document.body.append(noButton);
-      noButton.style.position = "fixed";
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = document.documentElement.clientHeight;
-      const buttonBounds = noButton.getBoundingClientRect();
-      const yesBounds = yesButton.getBoundingClientRect();
-      const maxLeft = Math.max(0, viewportWidth - buttonBounds.width);
-      const maxTop = Math.max(0, viewportHeight - buttonBounds.height);
-
-      for (let attempt = 0; attempt < 100; attempt += 1) {
-        const left = Math.random() * maxLeft;
-        const top = Math.random() * maxTop;
-        const overlapsYes = left < yesBounds.right
-          && left + buttonBounds.width > yesBounds.left
-          && top < yesBounds.bottom
-          && top + buttonBounds.height > yesBounds.top;
-        const nearPointer = event
-          && Math.abs(left + buttonBounds.width / 2 - event.clientX) < 100
-          && Math.abs(top + buttonBounds.height / 2 - event.clientY) < 70;
-
-        if (!overlapsYes && !nearPointer) {
-          noButton.style.left = `${left}px`;
-          noButton.style.top = `${top}px`;
-          return;
-        }
-      }
-    }
-
-    noButton.addEventListener("pointerenter", moveNoButton);
-    noButton.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse") {
-        moveNoButton();
-      }
-    });
-
-    yesButton.addEventListener("click", () => {
-      question.textContent = "Trop content ! Tu préfères quelle heure ?";
-      actions.hidden = true;
-      noButton.hidden = true;
-      timeOptions.hidden = false;
-      timeOptions.querySelector("button").focus();
-    });
-
-    timeOptions.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-time]");
-      if (!button) return;
-
-      timeOptions.hidden = true;
-      celebration.hidden = false;
-      celebration.textContent = `C'est noté : demain à ${button.dataset.time} ! J'ai hâte de te voir, Maria 💕`;
-    });
-  </script>
+  <script src="decor.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
