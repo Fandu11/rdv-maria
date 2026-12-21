@@ -215,3 +215,41 @@ body { --jour: 16%; }
   .heure h1 { font-size: 46px; }
   .astre { width: 72px; height: 72px; margin: -36px 0 0 -36px; font-size: 21px; }
 }
+
+/* ---------- Billet ---------- */
+.billet { justify-items: stretch; width: min(100%, 420px); text-align: center; filter: drop-shadow(0 18px 26px #26245a44); animation-delay: 1s; }
+[data-etape="billet"] .scene { align-content: start; padding-top: 5vh; }
+/* Chaque moitié perd un quart de cercle à la jonction : ensemble, ils font les encoches du billet. */
+.billet-haut, .billet-bas { background: var(--papier); --rond: #0000 13px, #000 13.5px; mask-composite: intersect; }
+.billet-haut { padding: 24px 24px 20px; border-radius: 10px 10px 0 0; mask-image: radial-gradient(circle at 0 100%, var(--rond)), radial-gradient(circle at 100% 100%, var(--rond)); }
+.billet-bas {
+  display: grid; justify-items: center; padding: 22px 24px 14px; border-radius: 0 0 10px 10px;
+  mask-image: radial-gradient(circle at 0 0, var(--rond)), radial-gradient(circle at 100% 0, var(--rond));
+  background: radial-gradient(circle, #26245a66 1.6px, #0000 2px) 50% -5px / 12px 10px repeat-x, var(--papier);
+}
+.billet p { margin: 0; }
+.billet-haut p { font-size: 20px; font-style: italic; }
+.billet h1 { margin: 2px 0 0; font-size: clamp(44px, 13vw, 60px); font-weight: 400; line-height: 1.15; color: var(--framboise); white-space: nowrap; }
+.billet .hate { margin-bottom: 16px; font-size: 21px; }
+.billet .aide { margin: 12px 0 4px; max-width: 30ch; font-size: 16px; line-height: 1.4; color: #5d5a8c; text-wrap: balance; }
+.billet .bouton { display: inline-grid; place-items: center; }
+.billet :focus-visible { outline-color: var(--encre); outline-offset: 3px; }
+
+/* Le billet laisse toujours le soleil visible. */
+@media (min-aspect-ratio: 1/1) {
+  [data-ciel="matin10"] .billet { translate: -17vw; }
+  [data-ciel="matin8"] .billet { translate: 9vw; }
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-ciel="matin8"][data-etape="billet"] .scene { padding-top: 14px; }
+  [data-ciel="matin10"][data-etape="billet"] .scene { padding-top: calc(33vh + 62px); }
+}
+
+.envol { inset: 0; }
+.envol i { position: absolute; left: -30px; aspect-ratio: 1 / 1.4; border-radius: 80% 10% 80% 30%; animation: vole linear infinite backwards; }
+@keyframes vole {
+  from { transform: translate(0, 0) rotate(0); }
+  35% { transform: translate(38vw, 16vh) rotate(260deg) rotateY(160deg); }
+  70% { transform: translate(76vw, 24vh) rotate(420deg) rotateY(300deg); }
+  to { transform: translate(110vw, 48vh) rotate(700deg) rotateY(520deg); }
+}

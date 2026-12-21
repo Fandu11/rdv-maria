@@ -178,6 +178,18 @@ function traceArc() {
   });
 }
 
+// Quelques pétales portés par le vent, pour le billet final.
+function faitVolerPetales() {
+  const envol = document.querySelector("#envol");
+  if (envol.children.length) return;
+  const hasard = creeHasard(8);
+  for (let i = 0; i < 14; i += 1) {
+    const petale = document.createElement("i");
+    petale.style.cssText = `top:${hasard(-10, 55)}%;width:${hasard(9, 17)}px;background:${["#f08db5", "#f9c6d8", "#f2694b"][i % 3]};animation-duration:${hasard(9, 17)}s;animation-delay:${hasard(0.5, 9)}s`;
+    envol.append(petale);
+  }
+}
+
 let largeurPlantee = 0;
 function installe() {
   traceArc();

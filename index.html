@@ -40,6 +40,7 @@
       <path class="colline-pres" d="M0 392C200 344 390 372 560 420 640 442 700 452 770 452 960 450 1150 372 1440 402V500H0z"/>
     </svg>
     <svg class="jardin" id="jardin"></svg>
+    <div class="envol" id="envol"></div>
   </div>
 
   <main class="scene">
@@ -82,6 +83,19 @@
       <p>Tu préfères quelle heure&nbsp;?</p>
       <button class="astre" type="button" data-heure="8" aria-label="À 8 h">8&nbsp;h</button>
       <button class="astre" type="button" data-heure="10" aria-label="À 10 h">10&nbsp;h</button>
+    </section>
+
+    <section class="vue billet" data-vue="billet" hidden>
+      <div class="billet-haut">
+        <p>C’est noté&nbsp;!</p>
+        <h1 tabindex="-1">Demain, <span id="heure-choisie"></span></h1>
+      </div>
+      <div class="billet-bas">
+        <p class="hate">J’ai hâte de te voir, Maria&nbsp;💕</p>
+        <a class="bouton bouton-oui" id="whatsapp" target="_blank" rel="noopener">Répondre sur WhatsApp</a>
+        <p class="aide">Le message est déjà écrit&nbsp;: choisis juste mon nom dans tes contacts.</p>
+        <button class="lien" id="changer" type="button">Changer d’heure</button>
+      </div>
     </section>
 
     <section class="vue lettre" data-vue="non" hidden>

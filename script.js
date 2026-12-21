@@ -75,8 +75,19 @@ document.querySelectorAll("[data-heure]").forEach((bouton) => {
     const { heure } = bouton.dataset;
     page.dataset.ciel = `matin${heure}`;
     bougeSoleil(heure, 2600);
+    $("#heure-choisie").textContent = `${heure}\u00a0h`;
+    // Sans numéro dans l'adresse, WhatsApp demande à qui envoyer le message.
+    const message = `Oui, avec plaisir ! Viens me voir demain à ${heure} h 💕`;
+    $("#whatsapp").href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    faitVolerPetales();
     va("billet");
   });
+});
+
+$("#changer").addEventListener("click", () => {
+  page.dataset.ciel = "aube";
+  bougeSoleil("aube", 1600);
+  va("heure");
 });
 
 $("#revenir").addEventListener("click", () => va("lettre"));
