@@ -63,4 +63,20 @@ non.addEventListener("click", (e) => {
   va("non");
 });
 
+// ---------- Le « Oui » lève le soleil ----------
+oui.addEventListener("click", () => {
+  page.dataset.ciel = "aube";
+  bougeSoleil("aube", 3200);
+  va("heure");
+});
+
+document.querySelectorAll("[data-heure]").forEach((bouton) => {
+  bouton.addEventListener("click", () => {
+    const { heure } = bouton.dataset;
+    page.dataset.ciel = `matin${heure}`;
+    bougeSoleil(heure, 2600);
+    va("billet");
+  });
+});
+
 $("#revenir").addEventListener("click", () => va("lettre"));

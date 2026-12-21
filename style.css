@@ -99,7 +99,7 @@ body:not([data-ciel="nuit"]) .lune { transform: translate(8vw, 22vh); opacity: 0
 .env-nom { left: 0; right: 0; bottom: 5%; font: 10.5cqw/1.2 Pinyon, cursive; color: #7c1733; }
 @media (hover: hover) { .enveloppe:hover .cachet { transform: scale(1.08) rotate(-6deg); } }
 
-.indice { margin: 34px 0 0; color: #e9e2fb; font-style: italic; font-size: 18px; transition: opacity .4s; }
+.indice { margin: 20px 0 0; color: #e9e2fb; font-style: italic; font-size: 18px; transition: opacity .4s; }
 
 /* L'enveloppe s'ouvre : le cachet saute, le rabat se lève, le papier sort. */
 .ouverte { animation: none; transform: translateY(6vh); }
@@ -154,4 +154,64 @@ h1:focus { outline: none; }
   .bouton { padding: 10px 18px; }
   .choix { gap: 10px; }
   .lune { right: auto; left: 12vw; }
+}
+
+/* ---------- Soleil et jardin ---------- */
+.soleil { top: 0; left: 0; width: 0; height: 0; }
+.soleil::before, .soleil::after { content: ""; position: absolute; border-radius: 50%; translate: -50% -50%; }
+.soleil::before { width: 110vmax; height: 110vmax; background: radial-gradient(closest-side, #ffe2a8cc, #ffc98a66 22%, #ffc98a22 50%, #ffc98a00); opacity: 0; transition: opacity 2s; }
+.soleil::after { width: clamp(84px, 15vmin, 150px); aspect-ratio: 1; background: radial-gradient(#fffbe6 30%, #ffe08e); box-shadow: 0 0 60px #ffe6a6; }
+body:not([data-ciel="nuit"]) .soleil::before { opacity: 1; }
+body[data-ciel="matin10"] .soleil::before { opacity: .4; }
+
+.arc { inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; }
+.arc path { fill: none; stroke: #fff3d6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 13; }
+[data-etape="heure"] .arc { opacity: .8; transition-delay: 1.6s; }
+
+/* --jour : part de la vraie couleur des fleurs, le reste est du bleu nuit */
+body { --jour: 16%; }
+[data-ciel="aube"] { --jour: 80%; }
+[data-ciel^="matin"] { --jour: 100%; }
+
+.jardin { bottom: 0; left: 0; width: 100%; overflow: visible; }
+.jardin * { transition: fill var(--lever) ease-in-out, stroke var(--lever) ease-in-out; }
+.plante { animation: balance 7s ease-in-out infinite; }
+@keyframes balance { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.8deg); } }
+.jardin .petale { fill: color-mix(in oklab, var(--c) var(--jour), #1c2358); stroke: color-mix(in oklab, var(--c) calc(var(--jour) * .8), #4a1c52); stroke-width: .35; }
+.jardin .fond { fill: color-mix(in oklab, var(--c) calc(var(--jour) * .82), #4a1c52); }
+.jardin .coeur { fill: color-mix(in oklab, #f7b733 var(--jour), #1c2358); }
+.jardin .coquelicot .coeur { fill: #2b1533; }
+.jardin .tige { fill: none; stroke: color-mix(in oklab, #4b8a4a var(--jour), #0f153c); stroke-width: 2.6; }
+.jardin .feuille { fill: color-mix(in oklab, #5a9a4f var(--jour), #0f153c); }
+.herbe-loin { fill: color-mix(in oklab, #6cab58 var(--jour), #121844); }
+.herbe-milieu { fill: color-mix(in oklab, #4f9150 var(--jour), #0f153c); }
+.herbe-pres { fill: color-mix(in oklab, #35733f var(--jour), #0b1030); }
+
+/* La nuit, les fleurs sont en bouton ; elles s'ouvrent à l'aube. */
+.jardin .corolle { transition: transform 1.3s cubic-bezier(.3, 1.5, .5, 1) var(--attente); }
+[data-ciel="nuit"] .jardin .corolle { transform: scale(.36, .5) rotate(-50deg); }
+[data-ciel="nuit"] .jardin .lavande, [data-ciel="nuit"] .jardin .tulipe { transform: scale(.55, .75); }
+
+/* ---------- Choix de l'heure ---------- */
+.heure { color: #fff6e6; text-align: center; text-shadow: 0 1px 14px #2c367799; }
+.heure h1 { margin: 0; font: clamp(58px, 11vmin, 92px)/1.1 Pinyon, cursive; }
+.heure p { margin: 6px 0 0; font-size: clamp(21px, 3.4vmin, 28px); }
+[data-etape="heure"] .scene { align-content: start; padding-top: 7vh; }
+/* L'animation d'entrée ne bouge pas la vue, sinon les boutons « fixed » ne seraient plus sur l'arc. */
+.heure { animation-name: apparait; }
+@keyframes apparait { from { opacity: 0; } }
+.astre {
+  position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; padding: 0; border: 0; border-radius: 50%;
+  background: #fff3d0; color: var(--encre); text-shadow: none; box-shadow: 0 0 0 7px #fff3d044, 0 0 34px #ffd98a; font-size: 25px;
+  transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; animation: apparait .8s 1.8s backwards;
+}
+.astre + .astre { animation-delay: 2.1s; }
+.astre:hover { scale: 1.1; box-shadow: 0 0 0 12px #fff3d055, 0 0 50px #ffd98a; }
+.astre:focus-visible { outline-color: var(--encre); }
+
+@media (max-height: 500px) {
+  [data-etape="heure"] .scene { justify-items: start; padding: 14px 28px; }
+  .heure { text-align: left; justify-items: start; }
+  .heure h1 { font-size: 46px; }
+  .astre { width: 72px; height: 72px; margin: -36px 0 0 -36px; font-size: 21px; }
 }

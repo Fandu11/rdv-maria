@@ -22,6 +22,9 @@
     <svg class="etoiles" id="etoiles"></svg>
     <svg class="lune" viewBox="0 0 100 100"><path d="M62 6A46 46 0 1 0 94 68 38 38 0 0 1 62 6z"/></svg>
 
+    <svg class="arc" id="arc"><path/></svg>
+    <div class="soleil" id="soleil"></div>
+
     <svg class="collines" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice">
       <path class="colline-loin" d="M0 262C130 205 270 190 400 226 520 258 610 236 720 208 850 176 960 196 1080 232 1210 270 1330 236 1440 196V500H0z"/>
       <path class="colline-milieu" d="M0 318C160 352 300 352 450 312 600 272 720 262 880 282 1040 302 1220 352 1440 302V500H0z"/>
@@ -72,6 +75,13 @@
       </div>
       <p class="taquin" id="taquin" role="status"></p>
       <p class="signature">Promis, je viens avec le sourire <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <section class="vue heure" data-vue="heure" hidden>
+      <h1 tabindex="-1">Trop content&nbsp;!</h1>
+      <p>Tu préfères quelle heure&nbsp;?</p>
+      <button class="astre" type="button" data-heure="8" aria-label="À 8 h">8&nbsp;h</button>
+      <button class="astre" type="button" data-heure="10" aria-label="À 10 h">10&nbsp;h</button>
     </section>
 
     <section class="vue lettre" data-vue="non" hidden>
