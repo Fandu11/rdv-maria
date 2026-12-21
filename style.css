@@ -261,3 +261,6 @@ body { --jour: 16%; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .envol { display: none; }
 }
+
+/* Très petit écran : place réservée pour deux lignes, la lettre ne bouge pas quand le message change. */
+@media (max-width: 380px) { .lettre .taquin { min-height: 3.2em; } }

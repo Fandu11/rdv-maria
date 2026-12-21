@@ -27,7 +27,25 @@ enveloppe.addEventListener("click", async () => {
 // ---------- Le « Non » qui s'échappe toujours ----------
 const oui = $("#oui");
 const non = $("#non");
-const TAQUINERIES = ["Hop, raté…", "Presque !", "Il est plus rapide que toi…", "Et si tu essayais l’autre bouton ?"];
+const TAQUINERIES = ["Hop, raté…", "Presque !"];
+// Puis, tant qu'elle reste sur la lettre : [secondes depuis le premier essai, message].
+const PATIENCE = [
+  [4, "Tu n’y arriveras pas, tu sais…"],
+  [10, "Toujours pas ! Il est trop rapide."],
+  [17, "Même toute la nuit, tu ne l’auras pas."],
+  [25, "Vraiment : impossible à cliquer 😄"],
+  [34, "Le « Oui », lui, ne bouge pas…"],
+];
+let messageDuTemps = false;
+
+function lanceMessages() {
+  PATIENCE.forEach(([secondes, message]) => {
+    setTimeout(() => {
+      messageDuTemps = true;
+      $("#taquin").textContent = message;
+    }, secondes * 1000);
+  });
+}
 let fuites = 0;
 
 function sEchappe(evenement) {
@@ -47,7 +65,8 @@ function sEchappe(evenement) {
     non.style.translate = `${x - origine.left - depart.x}px ${y - origine.top - depart.y}px`;
     break;
   }
-  $("#taquin").textContent = TAQUINERIES[Math.min(fuites, TAQUINERIES.length - 1)];
+  if (fuites === 0) lanceMessages();
+  if (!messageDuTemps) $("#taquin").textContent = TAQUINERIES[Math.min(fuites, TAQUINERIES.length - 1)];
   fuites += 1;
 }
 
