@@ -70,6 +70,23 @@ function poseFleurSechee() {
   dessineCorolle(dessine(cadre, "g", { transform: "translate(60 44) rotate(-12) scale(1.8 1.7)" }), "rose");
 }
 
+// ---------- La grande roue ----------
+function monteRoue() {
+  const roue = document.querySelector("#roue");
+  dessine(roue, "path", { class: "roue-pieds", d: "M0 0L-34 112M0 0L34 112" });
+  const jante = dessine(roue, "g", { class: "roue-jante" });
+  dessine(jante, "circle", { r: 70 });
+  dessine(jante, "circle", { r: 60 });
+  const cabines = 14;
+  const rayons = Array.from({ length: cabines }, (_, i) => {
+    const angle = (i / cabines) * 2 * Math.PI;
+    return [Math.cos(angle) * 70, Math.sin(angle) * 70];
+  });
+  dessine(jante, "path", { d: rayons.map(([x, y]) => `M0 0L${x.toFixed(1)} ${y.toFixed(1)}`).join("") });
+  rayons.forEach(([x, y], i) => dessine(jante, "circle", { class: `cabine cabine${i % 2}`, cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5 }));
+  dessine(roue, "circle", { class: "cabine cabine1", r: 6 });
+}
+
 // ---------- Le jardin ----------
 const ESPECES = [
   ["rose", ["#a3142f", "#8a1029"]],
@@ -212,5 +229,6 @@ function installe() {
 
 semeEtoiles();
 poseFleurSechee();
+monteRoue();
 installe();
 addEventListener("resize", installe);

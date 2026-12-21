@@ -66,6 +66,28 @@ body:not([data-ciel="nuit"]) .lune { transform: translate(8vw, 22vh); opacity: 0
 [data-ciel^="matin"] .maison-porte { fill: #4a6fa8; }
 [data-ciel^="matin"] .maison-fenetre { fill: #8fb9dc; }
 
+/* La grande roue et la Garonne */
+.collines { overflow: visible; }
+.roue { transform: translate(262px, 146px); }
+.roue-pieds, .roue-jante { fill: none; stroke: #8f86c9; stroke-width: 1.6; transition: stroke var(--lever); }
+.roue-pieds { stroke-width: 4; }
+.roue-jante { animation: tourne 90s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.cabine { stroke: none; transition: fill var(--lever); }
+.cabine0 { fill: #ffd27a; } .cabine1 { fill: #ff8fa6; }
+.fleuve { fill: #27306f; }
+.reflets { fill: none; stroke: #ffd27a; stroke-width: 2.4; stroke-linecap: round; opacity: .5; transition: stroke var(--lever); }
+[data-ciel="nuit"] .roue, [data-ciel="aube"] .roue { filter: drop-shadow(0 0 7px #ffc97a99); }
+[data-ciel="aube"] .roue :is(.roue-pieds, .roue-jante) { stroke: #fbe3e4; }
+[data-ciel="aube"] .fleuve { fill: #e9a49f; }
+[data-ciel="aube"] .reflets { stroke: #fff0d0; }
+[data-ciel^="matin"] .roue :is(.roue-pieds, .roue-jante) { stroke: #fff; }
+[data-ciel^="matin"] .cabine0 { fill: #b3243f; } [data-ciel^="matin"] .cabine1 { fill: #f4f1ff; }
+[data-ciel^="matin"] .fleuve { fill: #7fb4dc; }
+[data-ciel^="matin"] .reflets { stroke: #fff; }
+/* Sur téléphone, on ne voit que le milieu du paysage : la roue s'y rapproche. */
+@media (max-aspect-ratio: 1/1) { .roue { transform: translate(572px, 176px) scale(.9); } }
+
 /* ---------- Scène ---------- */
 .scene {
   position: relative; display: grid; place-items: center; align-content: center;
