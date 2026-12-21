@@ -108,3 +108,50 @@ body:not([data-ciel="nuit"]) .lune { transform: translate(8vw, 22vh); opacity: 0
 .ouverte .env-papier { transform: translateY(-46%); transition-delay: .9s; z-index: 1; }
 .ouverte .env-devant, .ouverte .env-nom { z-index: 2; }
 .ouverte + .indice { opacity: 0; }
+
+/* ---------- Lettre ---------- */
+.vue { display: grid; justify-items: center; animation: arrive .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes arrive { from { opacity: 0; transform: translateY(40px); } }
+h1:focus { outline: none; }
+
+.lettre {
+  position: relative; display: block; justify-items: normal; width: min(100%, 580px); margin-top: 8vh; padding: 44px 48px 34px;
+  border-radius: 3px; font-size: 20px; line-height: 1.6;
+  /* deux ombres très légères : les plis du papier */
+  background: linear-gradient(#26245a00 22%, #26245a0d 33.3%, #0000 33.4%, #0000 55%, #26245a0d 66.6%, #0000 66.7%) var(--papier);
+  box-shadow: 0 30px 60px #070a2488;
+}
+.lettre h1 { margin: 0 0 14px; font: 76px/1 Pinyon, cursive; color: var(--framboise); }
+.lettre p { margin: 0 0 14px; max-width: 34ch; text-wrap: pretty; }
+.lettre .question { margin: 22px 0 26px; max-width: 16em; font-size: 31px; line-height: 1.25; text-wrap: balance; }
+.fleur-sechee { position: absolute; top: -22px; right: 14px; width: 112px; transform: rotate(9deg); filter: drop-shadow(0 2px 2px #26245a33); }
+.fleur-sechee .tige { fill: none; stroke: #6d8265; stroke-width: 2.4; }
+.fleur-sechee .feuille { fill: #87997c; }
+.fleur-sechee .petale { fill: #d77a9d; stroke: #b4577d; stroke-width: .4; }
+.fleur-sechee .coeur { fill: #d9a441; }
+
+.choix { display: flex; flex-wrap: wrap; gap: 14px; }
+.bouton {
+  min-height: 52px; padding: 10px 26px; border: 1.5px solid transparent; border-radius: 26px;
+  font-size: 19px; line-height: 1.2; text-decoration: none; transition: background .2s, transform .2s;
+}
+.bouton:active { transform: scale(.97); }
+.bouton-oui { background: var(--framboise); color: #fff; }
+.bouton-oui:hover { background: #961a32; }
+.bouton-non { position: relative; z-index: 3; background: var(--papier); border-color: #26245a55; transition: translate .35s cubic-bezier(.2, 1.4, .4, 1), background .2s; }
+.bouton-non:hover { background: #e6dff5; }
+.lettre :focus-visible { outline-color: var(--encre); }
+.lettre .taquin { min-height: 1.6em; margin: 10px 0 0; font-size: 17px; font-style: italic; color: #5d5a8c; }
+.lettre .signature { margin: 14px 0 0 auto; width: fit-content; font-style: italic; }
+.lien { padding: 8px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 520px) {
+  .lettre { padding: 34px 24px 26px; font-size: 18px; }
+  .lettre h1 { font-size: 62px; }
+  .lettre h1 + p { max-width: 24ch; }
+  .lettre .question { font-size: 27px; }
+  .fleur-sechee { width: 88px; right: 4px; }
+  .bouton { padding: 10px 18px; }
+  .choix { gap: 10px; }
+  .lune { right: auto; left: 12vw; }
+}
