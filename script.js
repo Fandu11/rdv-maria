@@ -90,4 +90,8 @@ $("#changer").addEventListener("click", () => {
   va("heure");
 });
 
-$("#revenir").addEventListener("click", () => va("lettre"));
+$("#revenir").addEventListener("click", () => {
+  non.style.translate = "";
+  $("#taquin").textContent = "";
+  va("lettre");
+});
