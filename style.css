@@ -180,6 +180,7 @@ h1:focus { outline: none; }
 .lettre :focus-visible { outline-color: var(--encre); }
 .lettre .taquin { min-height: 1.6em; margin: 10px 0 0; font-size: 17px; font-style: italic; color: #5d5a8c; }
 .lettre .signature { margin: 14px 0 0 auto; width: fit-content; font-style: italic; }
+.paraphe { display: block; margin-top: 4px; font: 44px/1.1 Pinyon, cursive; color: var(--framboise); text-align: right; }
 .lien { padding: 8px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 520px) {
