@@ -72,6 +72,43 @@ body:not([data-ciel="nuit"]) .lune { transform: translate(8vw, 22vh); opacity: 0
   min-height: 100vh; min-height: 100svh; padding: 24px 16px 16vh;
 }
 
+/* ---------- Les cinq étoiles ---------- */
+[data-etape="etoiles"] .scene { padding-bottom: 6vh; }
+.constellation { gap: 26px; color: #f3edff; text-align: center; }
+.consigne h1 { margin: 0; font-size: clamp(23px, 3.6vmin, 32px); font-weight: 400; line-height: 1.25; text-wrap: balance; }
+.consigne p { margin: 6px 0 0; font-size: 19px; font-style: italic; color: #cfc6ee; }
+.ciel-coeur { position: relative; width: min(76vw, 54vh, 440px); aspect-ratio: 1; margin: 8px 0 18px; }
+.ciel-coeur > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.petite { fill: #fff; opacity: .8; }
+.trait {
+  fill: #b3243f; fill-opacity: 0; stroke: #ffe2ae; stroke-width: .7; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease-in-out, fill-opacity 1.6s 2s;
+}
+.relie .trait { stroke-dashoffset: 0; fill-opacity: .3; }
+.souvenir-texte {
+  position: absolute; inset: 25% 15% 24%; pointer-events: none; display: grid; align-content: center; margin: 0;
+  font-size: clamp(18px, 2.7vmin, 22px); line-height: 1.35; text-wrap: balance;
+}
+.souvenir-texte strong { font-weight: 400; font-style: italic; color: var(--abricot); }
+.etoile {
+  position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 8px; border: 0; border-radius: 50%; background: none;
+}
+.etoile svg { display: block; fill: #fff; filter: drop-shadow(0 0 7px #fff); animation: appelle 3.4s var(--retard) ease-in-out infinite; }
+@keyframes appelle { 0%, 100% { transform: scale(.62); } 50% { transform: scale(1); } }
+.etoile path { transition: fill .5s; }
+.trouvee svg { animation: none; fill: var(--abricot); filter: drop-shadow(0 0 9px #ffb25e); transform: scale(.72); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+.trouvee.active svg { transform: scale(1.12) rotate(45deg); }
+.bouton-ciel { background: #fff3d0; color: var(--encre); }
+.bouton-ciel:hover { background: #ffe2ae; }
+@media (max-width: 520px) { [data-etape="etoiles"] .lune { opacity: 0; } }
+@media (max-height: 500px) {
+  .constellation { grid-template-columns: auto minmax(0, 330px); gap: 8px 70px; align-items: center; text-align: left; justify-items: start; }
+  .ciel-coeur { grid-row: 1 / 3; width: 66vh; margin: 20px 0 20px 36px; }
+  .souvenir-texte { inset: 0 auto 0 calc(100% + 70px); width: 330px; }
+  .consigne { align-self: start; }
+  .constellation > .lien, .constellation > .bouton { align-self: end; }
+}
+
 /* ---------- Enveloppe ---------- */
 .enveloppe {
   position: relative; display: block; width: min(86vw, 450px, 105vh); aspect-ratio: 3 / 2; padding: 0;

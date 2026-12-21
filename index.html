@@ -9,10 +9,10 @@
   <meta property="og:title" content="Pour Maria">
   <meta property="og:description" content="Une petite question pour toi.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23b3243f' d='M16 28C4 19 3 13 3 10a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 3-1 9-13 18z'/></svg>">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-<!-- data-ciel : nuit, aube, matin8 ou matin10. data-etape : enveloppe, lettre, heure ou billet. -->
-<body data-ciel="nuit" data-etape="enveloppe">
+<!-- data-ciel : nuit, aube, matin8 ou matin10. data-etape : etoiles, enveloppe, lettre, heure ou billet. -->
+<body data-ciel="nuit" data-etape="etoiles">
 
   <div class="decor" aria-hidden="true">
     <div class="ciel ciel-nuit"></div>
@@ -44,7 +44,22 @@
   </div>
 
   <main class="scene">
-    <section class="vue" data-vue="enveloppe">
+    <section class="vue constellation" data-vue="etoiles">
+      <div class="consigne">
+        <h1 tabindex="-1">Cinq étoiles brillent plus fort que les autres.</h1>
+        <p id="reste">Touche-les, une par une.</p>
+      </div>
+      <div class="ciel-coeur" id="ciel-coeur">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="trait" pathLength="1" d="M50 25L26 6 3 30 17 60 50 97 83 60 97 30 74 6z"/>
+          <circle class="petite" cx="50" cy="25" r=".9"/><circle class="petite" cx="17" cy="60" r=".9"/><circle class="petite" cx="83" cy="60" r=".9"/>
+        </svg>
+        <p class="souvenir-texte" id="souvenir-texte" role="status"></p>
+      </div>
+      <button class="lien" id="vers-lettre" type="button">Passer directement à la lettre</button>
+    </section>
+
+    <section class="vue" data-vue="enveloppe" hidden>
     <button class="enveloppe" id="enveloppe" type="button" aria-label="Ouvrir la lettre pour Maria">
       <span class="env-dos"></span>
       <span class="env-papier"></span>
@@ -104,7 +119,7 @@
   </main>
 
   <noscript><p class="sans-js">Maria, est-ce que je peux venir te voir demain, à 8 h ou à 10 h ?</p></noscript>
-  <script src="decor.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="decor.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

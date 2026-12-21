@@ -1,4 +1,4 @@
-// Le déroulé : enveloppe → lettre → heure → billet.
+// Le déroulé : étoiles → enveloppe → lettre → heure → billet.
 const page = document.body;
 const $ = (selecteur) => document.querySelector(selecteur);
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
@@ -13,6 +13,62 @@ function va(etape) {
   scrollTo(0, 0);
   $(`[data-vue="${etape}"] h1`)?.focus({ preventScroll: true });
 }
+
+// ---------- Les cinq étoiles ----------
+// Les souvenirs arrivent dans l'ordre, quelle que soit l'étoile touchée.
+const SOUVENIRS = [
+  ["26 juillet", "Je venais juste regarder un tournoi de volley. Et puis tu es arrivée."],
+  ["4 août", "23 h, ton arrêt de bus. On attendait, et tu t’es mise à chanter."],
+  ["15 août", "Au pied de la grande roue, je t’ai dit ce que j’avais sur le cœur."],
+  ["18 août", "Une passerelle au bord de la Garonne. Tu sais."],
+  ["2 septembre", "Tu as dit oui."],
+];
+const PLACES = [[3, 30], [26, 6], [74, 6], [97, 30], [50, 97]]; // en % du carré, sur le tracé du cœur
+const cielCoeur = $("#ciel-coeur");
+let trouvees = 0;
+
+function montreSouvenir([date, phrase]) {
+  const jour = document.createElement("strong");
+  jour.textContent = date;
+  $("#souvenir-texte").replaceChildren(jour, phrase);
+}
+
+async function relieLesEtoiles() {
+  await attends(1600);
+  cielCoeur.classList.add("relie");
+  $("#reste").textContent = "« Constellations », ta chanson.";
+  $("#vers-lettre").textContent = "Il y a une lettre pour toi";
+  $("#vers-lettre").className = "bouton bouton-ciel";
+}
+
+PLACES.forEach(([x, y], i) => {
+  const etoile = document.createElement("button");
+  etoile.type = "button";
+  etoile.className = "etoile";
+  etoile.style.cssText = `left:${x}%;top:${y}%;--retard:${-i * 0.7}s`;
+  etoile.setAttribute("aria-label", `Étoile ${i + 1} sur 5`);
+  etoile.innerHTML = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11C.8-2.5 2.5-.8 11 0 2.5.8.8 2.5 0 11-.8 2.5-2.5.8-11 0-2.5-.8-.8-2.5 0-11z"/></svg>';
+  let souvenir = null;
+  etoile.addEventListener("click", () => {
+    if (!souvenir) {
+      souvenir = SOUVENIRS[trouvees];
+      trouvees += 1;
+      etoile.classList.add("trouvee");
+      const reste = SOUVENIRS.length - trouvees;
+      $("#reste").textContent = reste > 1 ? `Encore ${reste} étoiles` : reste ? "Encore une étoile" : "Elles y sont toutes.";
+      if (!reste) relieLesEtoiles();
+    }
+    cielCoeur.querySelector(".active")?.classList.remove("active");
+    etoile.classList.add("active");
+    montreSouvenir(souvenir);
+  });
+  cielCoeur.append(etoile);
+});
+
+$("#vers-lettre").addEventListener("click", () => {
+  va("enveloppe");
+  enveloppe.focus({ preventScroll: true, focusVisible: false });
+});
 
 // ---------- Enveloppe ----------
 const enveloppe = $("#enveloppe");
