@@ -1,4 +1,4 @@
-// Le déroulé : enveloppe → lettre → heure → billet (ou « non »).
+// Le déroulé : enveloppe → lettre → heure → billet.
 const page = document.body;
 const $ = (selecteur) => document.querySelector(selecteur);
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,15 +24,13 @@ enveloppe.addEventListener("click", async () => {
   va("lettre");
 });
 
-// ---------- Le « Non » qui s'échappe trois fois, puis se laisse attraper ----------
+// ---------- Le « Non » qui s'échappe toujours ----------
 const oui = $("#oui");
 const non = $("#non");
-const TAQUINERIES = ["Hop, raté…", "Presque !", "Bon, d’accord : il ne bouge plus."];
+const TAQUINERIES = ["Hop, raté…", "Presque !", "Il est plus rapide que toi…", "Et si tu essayais l’autre bouton ?"];
 let fuites = 0;
-let derniereFuite = 0;
 
 function sEchappe(evenement) {
-  if (fuites >= TAQUINERIES.length) return;
   const { width, height } = non.getBoundingClientRect();
   const depart = { x: non.offsetLeft, y: non.offsetTop };
   const origine = non.offsetParent.getBoundingClientRect();
@@ -49,19 +47,14 @@ function sEchappe(evenement) {
     non.style.translate = `${x - origine.left - depart.x}px ${y - origine.top - depart.y}px`;
     break;
   }
-  $("#taquin").textContent = TAQUINERIES[fuites];
+  $("#taquin").textContent = TAQUINERIES[Math.min(fuites, TAQUINERIES.length - 1)];
   fuites += 1;
-  derniereFuite = performance.now();
 }
 
-// Souris : il fuit au survol. Doigt : il fuit au toucher.
+// Souris : il fuit au survol. Doigt : au toucher. Clavier (detail 0) : à la touche Entrée.
 non.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") sEchappe(e); });
-non.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") sEchappe(e); });
-non.addEventListener("click", (e) => {
-  // Le clic du doigt qui vient de le faire fuir ne compte pas ; au clavier (detail 0), il compte toujours.
-  if (e.detail !== 0 && performance.now() - derniereFuite < 500) return;
-  va("non");
-});
+non.addEventListener("pointerdown", sEchappe);
+non.addEventListener("click", (e) => { if (e.detail === 0) sEchappe(e); });
 
 // ---------- Le « Oui » lève le soleil ----------
 oui.addEventListener("click", () => {
@@ -88,10 +81,4 @@ $("#changer").addEventListener("click", () => {
   page.dataset.ciel = "aube";
   bougeSoleil("aube", 1600);
   va("heure");
-});
-
-$("#revenir").addEventListener("click", () => {
-  non.style.translate = "";
-  $("#taquin").textContent = "";
-  va("lettre");
 });
