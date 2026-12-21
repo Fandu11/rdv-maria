@@ -34,20 +34,32 @@ function semeEtoiles() {
   }
 }
 
-// Les fleurs : on répète un pétale tout autour du cœur.
+// Les fleurs : on répète un pétale tout autour du cœur, couche après couche.
+// couches : [nombre de pétales, taille, décalage en degrés, nuance (0 = sombre, 2 = claire)]
 const PETALES = {
-  cosmos: { nombre: 8, coeur: 4.5, forme: "M0 0C-4-6-8.5-14-6-20.5L-3-19.5 0-22 3-19.5 6-20.5C8.5-14 4-6 0 0Z" },
-  coquelicot: { nombre: 4, coeur: 4, forme: "M0 0C-17-3-19-19-8-22-3-24 3-24 8-22 19-19 17-3 0 0Z" },
-  marguerite: { nombre: 13, coeur: 5.5, forme: "M0 0C-3.5-6-4-17 0-20 4-17 3.5-6 0 0Z" },
+  rose: {
+    forme: "M0 2C-17 1-18-17-8-21-4-23.5 4-23.5 8-21 18-17 17 1 0 2Z",
+    couches: [[5, 1, 0, 0], [5, 0.8, 36, 1], [4, 0.6, 12, 0], [3, 0.42, 50, 2]],
+    spirale: "M-3.5 1.5C-4-3.5 3-5 4.2-1 5 2.5 0 4-1.5 1.5-2.4-.5.5-2 1.5-.3",
+  },
+  pivoine: {
+    forme: "M0 1C-13-2-16-15-10-20L-7-18.8-3.8-22 0-19.8 3.8-22 7-18.8 10-20C16-15 13-2 0 1Z",
+    couches: [[7, 1.12, 0, 1], [7, 0.88, 26, 2], [6, 0.64, 8, 1], [5, 0.42, 30, 2], [4, 0.24, 0, 1]],
+  },
+  marguerite: { forme: "M0 0C-3.5-6-4-17 0-20 4-17 3.5-6 0 0Z", couches: [[13, 1, 0, 1]], coeur: 5.5 },
 };
 
 function dessineCorolle(parent, espece) {
-  const { nombre, coeur, forme } = PETALES[espece];
+  const { forme, couches, spirale, coeur } = PETALES[espece];
   const corolle = dessine(parent, "g", { class: `corolle ${espece}` });
-  for (let i = 0; i < nombre; i += 1) {
-    dessine(corolle, "path", { class: "petale", d: forme, transform: `rotate(${(360 / nombre) * i})` });
+  for (const [nombre, taille, decalage, nuance] of couches) {
+    for (let i = 0; i < nombre; i += 1) {
+      const angle = decalage + (360 / nombre) * i;
+      dessine(corolle, "path", { class: `petale nuance${nuance}`, d: forme, transform: `rotate(${angle.toFixed(1)}) scale(${taille})` });
+    }
   }
-  dessine(corolle, "circle", { class: "coeur", r: coeur });
+  if (spirale) dessine(corolle, "path", { class: "spirale", d: spirale });
+  if (coeur) dessine(corolle, "circle", { class: "coeur", r: coeur });
   return corolle;
 }
 
@@ -55,15 +67,16 @@ function poseFleurSechee() {
   const cadre = document.querySelector("#fleur-sechee");
   dessine(cadre, "path", { class: "tige", d: "M62 50C70 95 58 130 74 184" });
   dessine(cadre, "path", { class: "feuille", d: "M66 112C50 104 38 92 34 74 52 78 64 92 66 112ZM65 138C78 128 92 122 104 104 88 104 70 114 65 138Z" });
-  dessineCorolle(dessine(cadre, "g", { transform: "translate(60 44) rotate(-12) scale(1.75 1.6)" }), "cosmos");
+  dessineCorolle(dessine(cadre, "g", { transform: "translate(60 44) rotate(-12) scale(1.8 1.7)" }), "rose");
 }
 
 // ---------- Le jardin ----------
 const ESPECES = [
-  ["cosmos", ["#f08db5", "#f9c6d8", "#c73b78"]],
-  ["coquelicot", ["#ee4a34", "#f2694b"]],
+  ["rose", ["#a3142f", "#8a1029"]],
+  ["pivoine", ["#f0a3bd", "#f7c6d4", "#a82a4e"]],
+  ["rose", ["#a3142f", "#b51c38"]],
+  ["pivoine", ["#e87fa5", "#f0a3bd"]],
   ["marguerite", ["#fffaf0"]],
-  ["tulipe", ["#ffb052", "#f47c93"]],
   ["lavande", ["#8c78d6", "#a58ee6"]],
 ];
 
@@ -91,11 +104,7 @@ function plante(jardin, hasard, x, sol, hauteur, largeur) {
 
   const angle = (penche / hauteur) * 90 + hasard(-14, 14);
   const tete = dessine(groupe, "g", { transform: `translate(${teteX} ${teteY}) rotate(${angle}) scale(${taille} ${taille * 0.84})` });
-  if (espece === "tulipe") {
-    const corolle = dessine(tete, "g", { class: "corolle tulipe" });
-    dessine(corolle, "path", { class: "petale fond", d: "M0 2C-9-6-8-22 0-29 8-22 9-6 0 2Z" });
-    dessine(corolle, "path", { class: "petale", d: "M0 3C-15 3-16-14-11-27-3-21 1-9 0 3ZM0 3C15 3 16-14 11-27 3-21-1-9 0 3Z" });
-  } else if (espece === "lavande") {
+  if (espece === "lavande") {
     const corolle = dessine(tete, "g", { class: "corolle lavande" });
     for (let i = 0; i < 8; i += 1) {
       const cote = i % 2 ? 1 : -1;
@@ -185,7 +194,7 @@ function faitVolerPetales() {
   const hasard = creeHasard(8);
   for (let i = 0; i < 14; i += 1) {
     const petale = document.createElement("i");
-    petale.style.cssText = `top:${hasard(-10, 55)}%;width:${hasard(9, 17)}px;background:${["#f08db5", "#f9c6d8", "#f2694b"][i % 3]};animation-duration:${hasard(9, 17)}s;animation-delay:${hasard(0.5, 9)}s`;
+    petale.style.cssText = `top:${hasard(-10, 55)}%;width:${hasard(9, 17)}px;background:${["#a3142f", "#c8354f", "#7d0f26"][i % 3]};animation-duration:${hasard(9, 17)}s;animation-delay:${hasard(0.5, 9)}s`;
     envol.append(petale);
   }
 }

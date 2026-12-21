@@ -164,8 +164,8 @@ h1:focus { outline: none; }
 .fleur-sechee { position: absolute; top: -22px; right: 14px; width: 112px; transform: rotate(9deg); filter: drop-shadow(0 2px 2px #26245a33); }
 .fleur-sechee .tige { fill: none; stroke: #6d8265; stroke-width: 2.4; }
 .fleur-sechee .feuille { fill: #87997c; }
-.fleur-sechee .petale { fill: #d77a9d; stroke: #b4577d; stroke-width: .4; }
-.fleur-sechee .coeur { fill: #d9a441; }
+.fleur-sechee .petale { --c: #8f1730; fill: var(--teinte); stroke: #4d0a1b; stroke-width: .5; }
+.spirale { fill: none; stroke: #4d0a1b; stroke-width: .9; stroke-linecap: round; }
 
 .choix { display: flex; flex-wrap: wrap; gap: 14px; }
 .bouton {
@@ -214,10 +214,13 @@ body { --jour: 16%; }
 .jardin * { transition: fill var(--lever) ease-in-out, stroke var(--lever) ease-in-out; }
 .plante { animation: balance 7s ease-in-out infinite; }
 @keyframes balance { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.8deg); } }
-.jardin .petale { fill: color-mix(in oklab, var(--c) var(--jour), #1c2358); stroke: color-mix(in oklab, var(--c) calc(var(--jour) * .8), #4a1c52); stroke-width: .35; }
-.jardin .fond { fill: color-mix(in oklab, var(--c) calc(var(--jour) * .82), #4a1c52); }
+.nuance0 { --teinte: color-mix(in oklab, var(--c), #2b0413 24%); }
+.nuance1 { --teinte: var(--c); }
+.nuance2 { --teinte: color-mix(in oklab, var(--c), #fff 15%); }
+.jardin .petale { fill: color-mix(in oklab, var(--teinte, var(--c)) var(--jour), #1c2358); stroke: color-mix(in oklab, color-mix(in oklab, var(--c), #2b0413 45%) var(--jour), #1c2358); stroke-width: .5; }
+.jardin .marguerite .petale { stroke-width: .15; }
+.jardin .spirale { stroke: color-mix(in oklab, #4d0a1b var(--jour), #1c2358); }
 .jardin .coeur { fill: color-mix(in oklab, #f7b733 var(--jour), #1c2358); }
-.jardin .coquelicot .coeur { fill: #2b1533; }
 .jardin .tige { fill: none; stroke: color-mix(in oklab, #4b8a4a var(--jour), #0f153c); stroke-width: 2.6; }
 .jardin .feuille { fill: color-mix(in oklab, #5a9a4f var(--jour), #0f153c); }
 .herbe-loin { fill: color-mix(in oklab, #6cab58 var(--jour), #121844); }
@@ -227,7 +230,7 @@ body { --jour: 16%; }
 /* La nuit, les fleurs sont en bouton ; elles s'ouvrent à l'aube. */
 .jardin .corolle { transition: transform 1.3s cubic-bezier(.3, 1.5, .5, 1) var(--attente); }
 [data-ciel="nuit"] .jardin .corolle { transform: scale(.36, .5) rotate(-50deg); }
-[data-ciel="nuit"] .jardin .lavande, [data-ciel="nuit"] .jardin .tulipe { transform: scale(.55, .75); }
+[data-ciel="nuit"] .jardin .lavande { transform: scale(.55, .75); }
 
 /* ---------- Choix de l'heure ---------- */
 .heure { color: #fff6e6; text-align: center; text-shadow: 0 1px 14px #2c367799; }
